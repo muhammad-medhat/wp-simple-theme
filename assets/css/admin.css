@@ -7,3 +7,6 @@ td.posts.column-posts {
     padding: 1rem 1.5rem;
   }
 }
+.default-password-nag {
+  display: none;
+}
