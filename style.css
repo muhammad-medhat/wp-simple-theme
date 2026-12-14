@@ -79,6 +79,9 @@ section.menu-category {
 .classic-category__title .rm-menu-inline-logo {
   max-width: 15%;
 }
+.has-badges .rm-menu-inline-logo {
+  max-height: 16px;
+}
 
 .item__name .rm-menu-inline-logo {
   /* max-width: 36%; */

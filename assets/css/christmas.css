@@ -239,13 +239,14 @@ body::before {
     box-shadow: 0 0 12px rgba(255, 220, 130, 0.9);
   }
 }
+/******************************************/
 /* overlay */
+/******************************************/
 .christmas-intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  /* background: rgba(15, 20, 17, 0.94); */
-  background: rgba(100, 108, 154, 0.396);
+  background: rgba(15, 20, 17, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -262,12 +263,12 @@ body::before {
 .christmas-intro-content p {
   font-family: Georgia, serif;
   font-size: 28px;
-  color: #3a3224;
+  color: #8b631e;
   margin: 12px 0;
 }
 
 .christmas-intro-content span {
-  color: #453d2e;
+  color: #795616;
   font-size: 28px;
 }
 
