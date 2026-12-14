@@ -17,7 +17,17 @@ $lang_mode = get_theme_mod('rm_menu_language_mode', 'bi');
 $has_logo = has_custom_logo();?>
 <!-- <header class="header" id="top"> -->
 <header class="header" name="#header" id="top">
-    <div class="header__inner">
+    <div class="header__inner <?php echo get_theme_mod('rm_christmas_mode', true) ? 'has-christmas-garland' : ''; ?>">
+
+        <?php if ( get_theme_mod('rm_christmas_mode', true) ) : ?>
+        <div class="christmas-garland" aria-hidden="true">
+            <span class="garland-ornament ornament-red"></span>
+            <span class="garland-ornament ornament-gold"></span>
+            <span class="garland-ornament ornament-red"></span>
+            <span class="garland-ornament ornament-green"></span>
+            <span class="garland-ornament ornament-gold"></span>
+        </div>
+        <?php endif; ?>
         <?php if ( $has_logo ) : ?>
         <div class="header__logo">
             <?php the_custom_logo(); ?>

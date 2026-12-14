@@ -237,8 +237,25 @@ function rm_menu_customize_register( $wp_customize ) {
             )
         );
 
+        /*
+        * =========================================================
+        * CHRISTMAS MODE
+        * =========================================================
+        */
+        $christmas_settings = array(
+            "rm_christmas_mode" => array(
+                "default" => true,
+                "sanitize_callback" => "rest_sanitize_boolean",
+                "control" => array(
+                    'type'        => 'checkbox',
+                    'label'       => __('Enable Christmas Theme', 'restaurant-menu'),
+                    'section'     => RM_SETTINGS_SECTION,
+                    'description' => __('Enable festive Christmas decorations and animations.', 'restaurant-menu'),
+                )
+            )
+        );
 
-        foreach(array_merge($menu_design_setting, $lang_set, $enable_demo_settings, $category_icons_settings, $badges_settings) as $setting_id => $setting_data) {
+        foreach(array_merge($menu_design_setting, $lang_set, $enable_demo_settings, $category_icons_settings, $badges_settings,    $christmas_settings) as $setting_id => $setting_data) {
             $wp_customize->add_setting($setting_id, [
                 'default'           => $setting_data['default'],
                 'sanitize_callback' => $setting_data['sanitize_callback'],
@@ -313,8 +330,7 @@ function rm_menu_customize_register( $wp_customize ) {
                         'description' => $setting_data['control']['description'],
                     ]);
                 }
-            }
-
+            }     
         }
         
         add_action( 'customize_register', 'rm_menu_customize_register');

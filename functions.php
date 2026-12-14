@@ -133,13 +133,36 @@ function restaurant_menu_assets() {
         wp_get_theme()->get( 'Version' ).'-'.rand(),
         true
     );
-    wp_enqueue_script(
-        'restaurant-masonry',
-        RESTAURANT_MENU_DIR_URI . '/assets/js/masonry.js',
-        array( 'bootstrap' ),
-        wp_get_theme()->get( 'Version' ).'-'.rand(),
-        true
-    );
+    // wp_enqueue_script(
+    //     'restaurant-masonry',
+    //     RESTAURANT_MENU_DIR_URI . '/assets/js/masonry.js',
+    //     array( 'bootstrap' ),
+    //     wp_get_theme()->get( 'Version' ).'-'.rand(),
+    //     true
+    // );
+    
+    /*
+     * Christmas seasonal assets
+     */
+    $christmas = (bool) get_theme_mod( 'rm_christmas_mode', true );
+
+    if ( $christmas ) {
+        wp_enqueue_style(
+            'restaurant-menu-christmas',
+            RESTAURANT_MENU_DIR_URI . '/assets/css/christmas.css',
+            array( 'restaurant-menu-custom' ),
+            wp_get_theme()->get( 'Version' ).'-'.rand(),
+        );
+
+        wp_enqueue_script(
+            'restaurant-menu-christmas',
+            RESTAURANT_MENU_DIR_URI . '/assets/js/christmas.js',
+            array(),
+            wp_get_theme()->get( 'Version' ).'-'.rand(),
+            true
+        );
+    }
+
 }
 add_action( 'wp_enqueue_scripts', 'restaurant_menu_assets' );
 
